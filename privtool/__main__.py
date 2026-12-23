@@ -21,7 +21,7 @@
 
 import sys
 
-from . import cli
+from .cli import main
 
 
-sys.exit(cli.main(sys.argv[1:]))
+sys.exit(main(sys.argv[1:]))

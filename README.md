@@ -23,7 +23,7 @@ Usage
 #### Command-line
 
 ```sh
-$ python3 -m privool "/path/to/SAVE.SAV"
+$ python -m privtool -v "/path/to/SAVE.SAV"
 DEBUG: Offset padding: b'\x00\xe0'
 DEBUG: file_size = 2649, off_head = 40, off_player = 64, off_gameplay = 73, off_data = 83
 INFO : num_missions = 3
