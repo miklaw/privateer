@@ -1,5 +1,7 @@
-Privateer Save Game Editor
+Privateer Save Game Editor with GUI
 ==========================
+
+This is a fork of Mstreleon's update of PREDIT.  It was vibecoded to run using updated python binaries and has a GUI to let you select the save files you want to edit, easily change the station you are on, and quickly reset story mission progress.  I only created it to reset the story mission after a failed result and saved over it, so the ship modifications were left untouched, use at your own risk, or fork this and make it even better.
 
 Library and command-line tools to read and modify saved games from *Wing Commander: Privateer*
 
