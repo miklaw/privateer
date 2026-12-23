@@ -25,10 +25,12 @@ Inspired by and made possible thanks to PREDIT from Wayne Sikes
 __all__ = [
     'NUL', 'binopen',
     'cli',
+    'gui',
     'Save',
 ]
 from .binread import NUL, binopen
 from .cli     import main as cli
+from .gui     import main as gui
 from .model   import Save
 
 

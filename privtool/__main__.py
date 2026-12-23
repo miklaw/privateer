@@ -19,9 +19,7 @@
     Convenience package launcher. Allow `python -m privtool` invocation
 """
 
-import sys
-
-from .cli import main
+from .gui import main
 
 
-sys.exit(main(sys.argv[1:]))
+main()

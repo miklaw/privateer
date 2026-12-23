@@ -2,4 +2,4 @@
 
 import privtool
 
-privtool.cli()
+privtool.gui()

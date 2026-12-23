@@ -8,6 +8,35 @@ Largely inspired by and only made possible thanks to the amazing `PREDIT` tool c
 Usage
 -----
 
+#### Graphical interface
+
+On Windows, launch the editor directly:
+
+```sh
+python privtool.py
+```
+
+Or:
+
+```sh
+python -m privtool
+```
+
+Use **File > Open Save** to inspect a save. Player name and call sign can be edited
+and saved in place or to a copy. Under Plot Progress, choose a Story Mission Fixer
+and the available Mission Progress value. **Reset to Mission 1** resets the
+selected fixer's progress selection without changing the fixer. Saving writes the
+fixer's situation; Mission Progress and its reset are currently UI selections
+only because the mission-progress save field is not yet mapped. The records tree
+also supports exporting parsed records to JSON.
+
+Use **Open Database...** to load a PREDIT `PRECS.DAT` preset file. The PREDIT
+Database tab lists the available records and shows the preset description and
+hex data.
+
+A copy of PREDIT 2.1's `PRECS.DAT` is bundled with PrivTool and loads
+automatically on startup. Use **Open PREDIT Database...** to load another copy.
+
 #### Library
 
 ``` pycon

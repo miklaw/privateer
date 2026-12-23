@@ -19,6 +19,26 @@ MAX_SIZE_PLAYERNAME = 18  # Weird, but true. Includes '\0' NUL terminator
 MAX_SIZE_CALLSIGN = 15
 MAX_NUM_MISSIONS = 4
 
+PLOT_SITUATIONS = {
+    0: "Sandoval",
+    1: "Tayla",
+    2: "Lynch",
+    3: "Masterson",
+    4: "Murphy/Monkhouse",
+    5: "Cross",
+    7: "Admiral Terrell",
+}
+
+MISSION_PROGRESS_COUNTS = {
+    0: 1,
+    1: 4,
+    2: 4,
+    3: 4,
+    4: 4,
+    5: 4,
+    7: 2,
+}
+
 RECORD_CONTAINERS = ('FORM', 'REALFORM', 'FFORM')
 
 
@@ -31,12 +51,69 @@ class Save:
         self.missions = []
         self.forms = []
         self.records = []
+        self.player_name = ""
+        self.call_sign = ""
+        self.situation = None
         if path:
             self.load(path)
 
     def load(self, path):
         self.path = path
         self.records = load(path)
+        with b.binopen(path) as f:
+            f.read_int()
+            off_player = f.read_offset()
+            f.seek(off_player)
+            self.situation = f.read(1)[0]
+            off_head = off_player - HEAD_OFFSETS * f.OFFSET_SIZE
+            f.seek(off_head)
+            for _ in range(HEAD_OFFSETS - 2):
+                f.read_offset()
+            off_playername = f.read_offset()
+            off_callsign = f.read_offset()
+            f.seek(off_playername)
+            self.player_name = f.read_fixed_string(MAX_SIZE_PLAYERNAME)
+            f.seek(off_callsign)
+            self.call_sign = f.read_fixed_string(MAX_SIZE_CALLSIGN)
+
+    def save(self, path=None):
+        destination = path or self.path
+        if not destination:
+            raise ValueError("A destination path is required")
+
+        import shutil
+        if os.path.abspath(destination) != os.path.abspath(self.path):
+            shutil.copyfile(self.path, destination)
+
+        with b.binopen(self.path) as source:
+            source.read_int()
+            off_player = source.read_offset()
+            off_head = off_player - HEAD_OFFSETS * source.OFFSET_SIZE
+            source.seek(off_head)
+            for _ in range(HEAD_OFFSETS - 2):
+                source.read_offset()
+            off_playername = source.read_offset()
+            off_callsign = source.read_offset()
+
+        def fixed_bytes(text, size):
+            try:
+                data = text.encode("ascii")
+            except UnicodeEncodeError as error:
+                raise ValueError("Player names and call signs must use ASCII characters") from error
+            if len(data) >= size:
+                data = data[:size - 1]
+            return data + b"\0" * (size - len(data))
+
+        with open(destination, "r+b") as f:
+            if self.situation in PLOT_SITUATIONS:
+                f.seek(off_player)
+                f.write(bytes((self.situation,)))
+            f.seek(off_playername)
+            f.write(fixed_bytes(self.player_name, MAX_SIZE_PLAYERNAME))
+            f.seek(off_callsign)
+            f.write(fixed_bytes(self.call_sign, MAX_SIZE_CALLSIGN))
+
+        self.path = destination
 
 
 def load(path):
